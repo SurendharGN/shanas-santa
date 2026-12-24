@@ -1,136 +1,39 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#e4cdaf">
-<title>Shana’s Santa</title>
-<link rel="icon" href="icon.png">
-<link rel="preload" href="SedgwickAve.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="SedgwickAveDisplay.ttf" as="font" type="font/ttf" crossorigin>
-<style>
-@font-face{font-family:hand;src:url(SedgwickAve.ttf)}@font-face{font-family:tag;src:url(SedgwickAveDisplay.ttf)}
-*{box-sizing:border-box}
-html,body{height:100%;overflow:hidden;margin:0}
-body{--ink:#191510;--navy:#0f264b;--umber:#844526;position:relative;height:100vh;height:100dvh;background:radial-gradient(ellipse at 50% 44%,#faeacf,#ecd8bc 66%,#d4b491);color:var(--ink);font-family:hand,cursive;isolation:isolate}
-body:after{content:"";position:absolute;inset:0;background:url(grain.svg);mix-blend-mode:multiply;opacity:.51;pointer-events:none;z-index:5}
-#wall{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-main{position:absolute;top:49%;left:50%;width:min(96vw,119vh);width:min(96vw,119dvh);transform:translate(-50%,-50%)}
-img{width:100%;display:block;position:relative;pointer-events:none}
-h1{font:inherit;margin:0}
-h1 svg{overflow:visible;position:absolute;top:0;left:0;width:100%;height:100%}
-text{fill:currentColor;font-family:hand,cursive;font-size:41px}
-.big{font-family:tag,cursive;fill:var(--navy);font-size:93px}
-.end{font-size:48px}
-nav{position:absolute;inset:auto max(5.5vw,env(safe-area-inset-right)) max(5.5vh,env(safe-area-inset-bottom)) max(5.5vw,env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:center}
-a{position:relative;font:400 clamp(20px,2.25vw,34px)/1.2 tag,cursive;text-decoration:none;color:var(--ink);transform:rotate(-6deg);display:flex;gap:.4em;align-items:center;padding:10px 0;white-space:nowrap}
-a:last-child{transform:rotate(4deg)}
-a .mark{position:absolute;bottom:0;left:-5%;width:112%;height:.52em;fill:var(--umber)}
-a .down{width:.95em;height:1.45em;stroke:var(--navy);fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:3.5}
-a:hover,a:focus-visible{color:var(--navy)}
-a:hover .down,a:focus-visible .down{transform:translateY(4px)}
-a:focus-visible{outline:dashed 2px var(--navy);outline-offset:7px}
-.portrait{display:none}
-@media(max-aspect-ratio:11/10){
- main{width:98vw;top:47%}
- nav{bottom:max(6vh,env(safe-area-inset-bottom))}
- a{font-size:clamp(17px,3.8vw,32px)}
-}
-@media(max-aspect-ratio:5/6){
- .landscape{display:none}.portrait{display:block}
- main{width:min(100vw,74dvh);top:46%}
- nav{bottom:max(6vh,env(safe-area-inset-bottom));left:6vw;right:6vw}
- a{font-size:4.9vw}
-}
-@media(max-height:500px) and (orientation:landscape){
- main{width:min(93vw,106dvh);top:47%}
- nav{bottom:4%;left:4%;right:4%}
- a{font-size:min(3vw,5dvh)}
-}
-</style></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fae7cf"><title>Shana’s Santa</title>
+<link rel="icon" href="heart.svg"><link rel="stylesheet" href="paint.css"></head>
 <body>
-<canvas id="wall" aria-hidden="true"></canvas>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.body.classList.add("waiting")</script>
+<link rel="preload" as="image" href="paper.png">
 <main>
-<img src="mural.svg" alt="" draggable="false">
+<img class="wash" src="wash.svg" alt="">
+<canvas aria-hidden="true"></canvas>
+<button id="love" aria-label="Send the golden retriever a heart">
+<img src="golden.svg" alt="" draggable="false">
+<svg class="heart" viewBox="0 0 110 115" aria-hidden="true">
+<path fill="#102443" d="M62 101C-20 62 9 7 45 47C51 -13 124 8 62 101"/>
+<path stroke="#100f0e" stroke-width="5" fill="none" stroke-linecap="round" d="M70 102C-18 65 8 0 46 54C55 -19 128 12 60 109M16 26L6 12M38 22 36 7M90 48l15-11"/>
+<path stroke="#fae7cf" stroke-width="5" fill="none" stroke-linecap="round" d="M67 28q12 -6 12 7"/>
+</svg></button>
 <h1 aria-label="if not for the santa who would gift you the golden hour today, it'd be me">
-<svg viewBox="0 0 1000 620" aria-hidden="true">
+<svg class="verse" viewBox="0 0 1000 620" aria-hidden="true">
 <defs>
-<path id="arch" d="M95 130Q478 -51 953 90"/>
-<path id="arc" d="M98 582Q435 626 849 480"/>
-<path id="after" d="M455 693Q722 647 959 547"/>
-<path id="top" d="M82 -58Q450 -190 901 -155"/>
-<path id="second" d="M198 51Q605 -101 994 -77"/>
-<path id="gold" d="M71 680Q488 706 962 550"/>
-<path id="last" d="M210 823Q688 787 963 639"/>
+<path id="first" d="M39 158Q435 -43 935 40"/>
+<path id="a" d="M32 -55Q458 -228 913 -148"/>
+<path id="b" d="M145 69Q531 -103 995 -50"/>
+<path id="last" d="M388 686Q663 668 946 540"/>
 </defs>
-<g class="landscape">
-<text><textPath href="#arch" startOffset="50%" text-anchor="middle">if not for the santa who would gift you</textPath></text>
-<text class="big"><textPath href="#arc" startOffset="50%" text-anchor="middle">the golden hour</textPath></text>
-<text class="end"><textPath href="#after" startOffset="50%" text-anchor="middle">today, it'd be me</textPath></text>
-</g>
-<g class="portrait">
-<text style="font-size:81px"><textPath href="#top" startOffset="50%" text-anchor="middle">if not for the santa</textPath></text>
-<text style="font-size:76px"><textPath href="#second" startOffset="50%" text-anchor="middle">who would gift you</textPath></text>
-<text class="big" style="font-size:117px"><textPath href="#gold" startOffset="50%" text-anchor="middle">the golden hour</textPath></text>
-<text style="font-size:75px"><textPath href="#last" startOffset="50%" text-anchor="middle">today, it'd be me</textPath></text>
-</g>
-<g fill="none" stroke="#924e30" stroke-width="6" stroke-linecap="round">
-<path d="M872 55l34 -30m-26 45 48 -3m-50 18 20 15M78 521l-28 19m39-4-10 27"/>
-<path d="M788 463q102-30 153-60m-95 52 81-36" stroke-width="4"/>
-</g>
+<text class="wide"><textPath href="#first" startOffset="50%" text-anchor="middle">if not for the santa who would gift you</textPath></text>
+<g class="tall"><text><textPath href="#a" startOffset="50%" text-anchor="middle">if not for the santa</textPath></text>
+<text><textPath href="#b" startOffset="50%" text-anchor="middle">who would gift you</textPath></text></g>
+<text class="last"><textPath href="#last" startOffset="50%" text-anchor="middle">today, it'd be me</textPath></text>
+<path fill="none" stroke="#784327" stroke-linecap="round" stroke-width="5" d="M581 692Q805 645 883 588L736 659" class="sign" pathLength="1"/>
 </svg>
+<div class="tag" aria-hidden="true"><span>the</span><img src="lettering.svg" alt=""></div>
 </h1>
 </main>
 <nav aria-label="Downloads">
 <a href="https://github.com/SurendharGN/golden-retriever/releases/latest/download/Golden-Retriever-Mac.zip">mac download<svg class="down" aria-hidden="true" viewBox="0 0 36 52"><path d="M10 4Q23 11 17 45M2 31 17 48 32 28"/></svg><svg class="mark" aria-hidden="true" viewBox="0 0 240 20" preserveAspectRatio="none"><path d="M0 15Q64 -2 230 5L45 13 180 11 29 19 46 13Z"/></svg></a>
 <a href="https://surendhargn.github.io/golden-retriever/web/">tablet download<svg class="down" aria-hidden="true" viewBox="0 0 36 52"><path d="M10 4Q23 11 17 45M2 31 17 48 32 28"/></svg><svg class="mark" aria-hidden="true" viewBox="0 0 240 20" preserveAspectRatio="none"><path d="M0 15Q64 -2 230 5L45 13 180 11 29 19 46 13Z"/></svg></a>
 </nav>
-<script>
-const wall=document.querySelector('canvas')
-function paint(){
- const w=wall.width=innerWidth,h=wall.height=innerHeight,c=wall.getContext('2d')
- let seed=721
- const random=()=>((seed=seed*16807%2147483647)/2147483647)
- const unit=Math.min(w,h)/800
- function splat(x,y,r,color,count){
-  c.fillStyle=color
-  for(let i=0;i<count;i++){
-   const a=random()*Math.PI*2,d=random()**1.65*r
-   c.globalAlpha=.2+random()*.74
-   c.beginPath();c.arc(x+d*Math.sin(a),y+d*Math.cos(a)*.68,(.7+random()**10*6)*unit,0,7);c.fill()
-  }
- }
- for(let i=0;i<16000;i++){
-  c.globalAlpha=random()*.14;c.fillStyle=random()>.4?'#63482f':'#fff'
-  c.fillRect(random()*w,random()*h,random()*3,random()*2)
- }
- // Broad dry marker strokes continuing off opposite edges of the wall.
- function corner(x,y,angle,colour){
-  c.save()
-  c.translate(x,y);c.rotate(angle);c.scale(unit*.85,unit*.85)
-  c.strokeStyle=colour
-  const strokes=['M-80 284 Q30 126 184 -50 L-60 132 Q155 -18 50 181 Q0 272 -31 197 Q-75 136 280 -72','M-57 187 Q185 -43 56 195 Q-11 290 -24 195 Q-22 112 206 -17','M-36 250 L171 -54 M-50 176Q60 56 224 -59']
-  strokes.forEach((d,i)=>{
-   const p=new Path2D(d)
-   for(let k=0;k<22;k++){
-    c.save()
-    c.translate((random()-.5)*6,(random()-.5)*6)
-    c.globalAlpha=.09+random()*.15
-    c.lineWidth=(i===0?14:3)*random()
-    c.stroke(p)
-    c.restore()
-   }
-  })
-  c.restore()
- }
- corner(-25*unit,-17*unit,.09,'#11294b')
- corner(w+(w/h<1.43?164:83)*unit,h*.685,Math.PI-.16,'#1c1714')
- const size=document.querySelector('main').offsetWidth
- splat(w*.5-size*.37,h*.48+size*.107,size*.12,'#15294b',360)
- splat(w*.5+size*.36,h*.48-size*.122,size*.124,'#15294b',400)
- splat(w*.5+size*.225,h*.48+size*.12,size*.09,'#231409',125)
- splat(w*.005,h*.09,128*unit,'#302218',600)
- splat(w*.998,h*.65,115*unit,'#122850',410)
-}
-paint();addEventListener('resize',paint)
-</script></body></html>
+<script src="ink.js"></script><script src="reveal.js"></script></body></html>

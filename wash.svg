@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620">
+<defs>
+<filter id="b" x="-10%" y="-15%" width="120%" height="130%">
+<feTurbulence type="fractalNoise" baseFrequency=".33" numOctaves="3" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="s" x="-10%" y="-15%" width="120%" height="130%">
+<feTurbulence type="fractalNoise" baseFrequency=".19" numOctaves="3" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter>
+<pattern width="9" height="9" patternUnits="userSpaceOnUse" id="dots" patternTransform="rotate(25)"><circle r="3.4" cx="4" cy="4" fill="#102443"/></pattern>
+<g id="tag" fill="none" stroke-linecap="round" stroke="#102443">
+<path stroke-width="44" d="M131 420Q282 300 834 156Q542 301 314 440Q588 340 911 247L690 370"/>
+<path stroke-width="17" d="M171 464Q19 399 449 214T899 199Q831 399 244 473"/>
+</g>
+</defs>
+<circle fill="#995f3b" cx="540" cy="286" r="204" filter="url(#b)"/>
+<circle fill="url(#dots)" cx="570" cy="293" r="207"/>
+<g filter="url(#s)" opacity=".75"><use href="#tag"/></g><use href="#tag" filter="url(#b)"/>
+<g filter="url(#b)" fill="none" stroke="#102443" stroke-width="4">
+<path d="M56 457C97 260 799 27 925 169S260 572 126 448Q21 333 765 98M700 402Q945 288 905 249M111 443Q88 363 200 326M210 503L871 269"/>
+<path stroke="#253f61" stroke-width="11" d="M212 443Q209 241 815 117L647 162M883 277L154 508 264 450"/>
+<path stroke="#d6a676" d="M173 439Q153 383 294 293M725 363Q938 270 892 222"/>
+</g>
+<g fill="#102443" filter="url(#b)"><path d="M180 465l-2 74q4 12 7-3l-2-73M836 223l5 140q-3 13-6 0ZM853 230l-2 67q-5 9-6-1l3-62M134 442l-1 63q-6 6-5-10v-60"/>
+<path d="M54 488l60-69-33 13 5-12 59-26-8 64-6-5 2-24Z"/>
+</g>
+<g stroke="#100f0e" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#b)">
+<path d="M734 195l64-36M795 357l103 38M826 398l64 25M234 463l-99 44M267 474l-35 20M738 424l42 35"/>
+<path fill="#d6a676" d="M465 172l14-56 16 36 20-64 2 64 48-35-30 58-51-5Z" transform="rotate(-12 515 120) translate(26 -22)"/>
+<path stroke-width="4" d="M484 94l-14-22m102 30 24-26m-12 36 24-7"/>
+</g>
+</svg>

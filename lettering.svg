@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 -30 920 205">
+<defs>
+<filter id="ink" x="-8%" y="-15%" width="116%" height="130%">
+<feTurbulence type="fractalNoise" baseFrequency=".34" numOctaves="4" result="noise"/>
+<feDisplacementMap in="SourceGraphic" in2="noise" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<pattern width="6" height="6" id="stipple" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2" cy="3" r="1.65" fill="#4b2d20"/></pattern>
+<g id="piece" stroke-linejoin="round" fill-rule="evenodd">
+<!-- G -->
+<path d="M92 31Q89 -7 46 4Q-1 14 1 77Q4 137 59 123L85 128 100 57Q107 38 86 43L46 55 46 77 62 75Q51 104 39 86Q27 68 44 43Q56 27 63 46Z"/>
+<!-- O -->
+<path d="M139 13Q93 12 84 77Q79 131 128 123Q170 115 176 58Q180 12 139 13ZM134 45Q151 42 132 86Q115 105 119 76Q125 45 134 45Z"/>
+<!-- L -->
+<path d="M180 9L222 3 195 89 237 73 222 122 150 128 163 104Z"/>
+<!-- D -->
+<path d="M237 14Q320 -3 311 56Q304 112 216 126L233 44 224 44ZM260 46L249 88Q284 61 272 49Q268 44 260 46Z"/>
+<!-- E -->
+<path d="M311 24L384 1 371 38 337 45 333 56 364 47 357 72 326 79 323 91 369 78 351 113 277 125 292 107Z"/>
+<!-- N -->
+<path d="M378 15L403 7 419 57 432 -2 473 -9 445 11 425 113 393 120 385 75 374 117 339 128Z"/>
+<!-- H -->
+<path d="M483 9L524 -4 505 49 528 44 542 5 579 -1 544 119 510 130 521 74 499 83 487 131 448 135 462 116 468 85 459 88 466 60 475 56Z"/>
+<!-- O -->
+<path d="M608 11Q558 11 548 78Q545 126 583 125Q632 125 641 59Q649 10 608 11ZM603 44Q615 41 606 70Q597 97 586 89Q580 78 592 55Q598 44 603 44Z"/>
+<!-- U -->
+<path d="M648 15L686 4Q651 93 668 88Q680 91 698 15L736 1Q721 121 657 122Q601 125 648 15Z"/>
+<!-- R -->
+<path d="M729 14Q794 -12 812 11Q830 36 775 71L839 128 789 115 748 86 740 122 700 129 724 43 714 43ZM761 34L755 56Q792 34 775 31Z"/>
+</g>
+</defs>
+<g filter="url(#ink)">
+<use href="#piece" transform="translate(2 11)" fill="#102443" stroke="#102443" stroke-width="23"/>
+<use href="#piece" transform="translate(-4 11)" fill="#784327" stroke="#784327" stroke-width="11"/>
+<use href="#piece" transform="translate(-4 11)" fill="url(#stipple)" stroke="none"/>
+<use href="#piece" fill="#d6a676" stroke="#100f0e" stroke-width="8"/>
+<g fill="#fae7cf">
+<path d="M14 64Q20 8 67 13Q32 23 14 64M98 70Q106 23 142 22Q116 28 98 70M188 16l16-4-20 12-9 31ZM243 24q52-12 57 14-15-17-57-14M319 29l48-14-15 11-32 9-10 20ZM382 25l15-8-17 19-6 23ZM491 16l17-7-19 17-5 16ZM554 13l11-3-19 40ZM561 71Q571 16 615 21Q578 24 561 71M654 22l14-6-14 21-11 24ZM736 20q42-16 63-5-25-4-63 11Z"/>
+</g>
+<g fill="none" stroke="#100f0e" stroke-linecap="round" stroke-width="4">
+<path d="M73 91l-8 18m73-10-10 10m66-1 19-8m102 9 21-8m72-1 8-27m71 35-7 13m50-9 5-25m65 17 13-14m63 13 9-7m86-5 21 13"/>
+</g>
+</g>
+</svg>
