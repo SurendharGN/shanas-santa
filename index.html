@@ -3,97 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ebd8bd">
+<meta name="theme-color" content="#e4cdaf">
 <title>Shana’s Santa</title>
 <link rel="icon" href="icon.png">
-<link rel="preload" href="golden.png" as="image">
+<link rel="preload" href="SedgwickAve.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="SedgwickAveDisplay.ttf" as="font" type="font/ttf" crossorigin>
 <style>
+@font-face{font-family:hand;src:url(SedgwickAve.ttf)}@font-face{font-family:tag;src:url(SedgwickAveDisplay.ttf)}
 *{box-sizing:border-box}
-:root{--navy:#0a2051;--ink:#191510;--paper:#eddbc2}
-html,body{margin:0;overflow:hidden;height:100%}
-body{font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper)}
-.poster{width:100%;height:100vh;height:100dvh;position:relative;isolation:isolate;overflow:hidden;
-background:radial-gradient(ellipse at 45% 42%,#f9e9d2 0%,transparent 68%),linear-gradient(118deg,#e6c9aa,#eedcc4 45%,#e5c9ac)}
-.poster:after{content:"";position:absolute;inset:0;pointer-events:none;background:url("grain.svg");mix-blend-mode:multiply;opacity:.36;z-index:4}
-#specks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.65}
-main{position:absolute;inset:env(safe-area-inset-top) 0 14%;display:flex;align-items:center}
-h1{margin:0 0 0 6.2vw;font-weight:700;font-size:min(6.04vw,11.7vh);font-size:min(6.04vw,11.7dvh);line-height:.99;letter-spacing:-.078em;position:relative;z-index:2}
-.line{display:block;white-space:nowrap}
-em{color:var(--navy);font-style:normal;position:relative}
-em svg{position:absolute;left:-.035em;bottom:-.18em;width:107%;height:.38em;overflow:visible;transform:rotate(-2deg);z-index:-1}
-.last{margin-top:.24em}
-.rays{position:absolute;left:-.58em;top:-.55em;width:.94em;height:.93em;transform:rotate(-6deg)}
-img{position:absolute;right:-2.1vw;top:50%;transform:translateY(-50%);width:min(48vw,78vh);width:min(48vw,78dvh);height:auto;user-select:none;pointer-events:none}
-nav{position:absolute;bottom:max(5.6%,calc(12px + env(safe-area-inset-bottom)));left:50%;transform:translateX(-50%);display:flex;gap:clamp(18px,3vw,52px);align-items:center;z-index:3}
-a{position:relative;font-weight:bold;letter-spacing:-.045em;color:#fff0da;text-decoration:none;display:flex;align-items:center;justify-content:center;white-space:nowrap;gap:.6em;
-font-size:clamp(17px,1.48vw,27px);width:12.8em;height:3.5em;transition:transform .16s}
-a:first-child{transform:rotate(-1deg)}
-a:last-child{transform:rotate(1deg)}
-a:focus-visible{outline:3px dashed var(--navy);outline-offset:5px}
-a .swash{position:absolute;inset:0;z-index:-1;width:100%;height:100%;color:#181511}
-a:last-child .swash{color:var(--navy);transform:scale(-1,1)}
-a .symbol{height:1.15em;width:1.15em;fill:currentColor}
-a .arrow{width:.98em;height:1.05em;transition:transform .2s}
-a:hover,a:focus-visible{transform:translateY(-4px) rotate(-2deg)}
-a:hover .arrow{transform:translateY(3px)}
-.defs{width:0;height:0;position:absolute}
+html,body{height:100%;overflow:hidden;margin:0}
+body{--ink:#191510;--navy:#0f264b;--umber:#844526;position:relative;height:100vh;height:100dvh;background:radial-gradient(ellipse at 50% 44%,#faeacf,#ecd8bc 66%,#d4b491);color:var(--ink);font-family:hand,cursive;isolation:isolate}
+body:after{content:"";position:absolute;inset:0;background:url(grain.svg);mix-blend-mode:multiply;opacity:.51;pointer-events:none;z-index:5}
+#wall{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:absolute;top:49%;left:50%;width:min(96vw,119vh);width:min(96vw,119dvh);transform:translate(-50%,-50%)}
+img{width:100%;display:block;position:relative;pointer-events:none}
+h1{font:inherit;margin:0}
+h1 svg{overflow:visible;position:absolute;top:0;left:0;width:100%;height:100%}
+text{fill:currentColor;font-family:hand,cursive;font-size:41px}
+.big{font-family:tag,cursive;fill:var(--navy);font-size:93px}
+.end{font-size:48px}
+nav{position:absolute;inset:auto max(5.5vw,env(safe-area-inset-right)) max(5.5vh,env(safe-area-inset-bottom)) max(5.5vw,env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:center}
+a{position:relative;font:400 clamp(20px,2.25vw,34px)/1.2 tag,cursive;text-decoration:none;color:var(--ink);transform:rotate(-6deg);display:flex;gap:.4em;align-items:center;padding:10px 0;white-space:nowrap}
+a:last-child{transform:rotate(4deg)}
+a .mark{position:absolute;bottom:0;left:-5%;width:112%;height:.52em;fill:var(--umber)}
+a .down{width:.95em;height:1.45em;stroke:var(--navy);fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:3.5}
+a:hover,a:focus-visible{color:var(--navy)}
+a:hover .down,a:focus-visible .down{transform:translateY(4px)}
+a:focus-visible{outline:dashed 2px var(--navy);outline-offset:7px}
+.portrait{display:none}
 @media(max-aspect-ratio:11/10){
-main{inset:max(4%,env(safe-area-inset-top)) 0 12%;flex-direction:column;justify-content:space-evenly}
-h1{margin:0;font-size:min(10vw,8.5dvh);align-self:center}
-img{position:relative;top:auto;right:auto;transform:none;min-height:0;width:auto;height: min(60vw,44dvh);max-width:96%;object-fit:contain}
-nav{bottom:max(4%,calc(12px + env(safe-area-inset-bottom)));gap:2vw}
-a{font-size:min(3.85vw,2.4dvh);width:11.8em;gap:.42em}
-.rays{left:-.44em;top:-.42em;width:.77em;height:.76em}
+ main{width:98vw;top:47%}
+ nav{bottom:max(6vh,env(safe-area-inset-bottom))}
+ a{font-size:clamp(17px,3.8vw,32px)}
 }
-@media(max-aspect-ratio:3/5){img{height:min(91vw,52dvh)}}
-@media(max-height:520px) and (min-aspect-ratio:11/10){
-main{bottom:19%}img{width:min(46vw,78dvh);right:2vw}nav{bottom:max(2%,env(safe-area-inset-bottom))}a{font-size:clamp(12px,3.8dvh,17px);min-height:42px}
+@media(max-aspect-ratio:5/6){
+ .landscape{display:none}.portrait{display:block}
+ main{width:min(100vw,74dvh);top:46%}
+ nav{bottom:max(6vh,env(safe-area-inset-bottom));left:6vw;right:6vw}
+ a{font-size:4.9vw}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
-</head>
+@media(max-height:500px) and (orientation:landscape){
+ main{width:min(93vw,106dvh);top:47%}
+ nav{bottom:4%;left:4%;right:4%}
+ a{font-size:min(3vw,5dvh)}
+}
+</style></head>
 <body>
-<div class="poster">
-<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<filter id="rough" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".2 .42" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter>
-<g id="brush" fill="currentColor" filter="url(#rough)">
-<path d="M16 13L65 9 29 8 131 7 117 5 247 6 232 8 284 9 274 12 293 14 278 17 283 20 280 25 288 28 284 33 291 36 282 39 287 45 280 48 291 50 271 54 280 56 264 58 274 62 192 61 214 63 74 65 100 62 12 65 26 61 5 59 21 56 13 54 20 51 6 48 12 43 10 38 19 34 8 32 13 28 10 24 22 21 5 19 26 17 11 15Z"/>
-<path d="M1 22L73 16 4 24ZM21 68L152 63 81 67ZM169 4L271 3 250 6ZM228 58L298 54 258 60Z"/>
-</g>
-<path id="down" d="M10 2V16M3.5 10L10 17 16.5 10M2 21H18" fill="none" stroke="currentColor" stroke-width="2.3"/>
-</defs></svg>
-<canvas id="specks" aria-hidden="true"></canvas>
+<canvas id="wall" aria-hidden="true"></canvas>
 <main>
-<h1><svg class="rays" aria-hidden="true" viewBox="0 0 80 80" fill="#0a2051"><g filter="url(#rough)"><path d="M49 49L19 22Q15 15 24 14L32 21ZM60 42L51 7Q55 -1 60 9L63 40ZM40 59L9 53Q2 56 10 61L39 62Z"/></g></svg><span class="line">if not for the santa </span><span class="line">who would gift you </span><span class="line">the <em>golden hour<svg aria-hidden="true" viewBox="0 0 460 44" preserveAspectRatio="none"><g fill="#112654" filter="url(#rough)"><path d="M4 25Q185 3 449 18Q436 26 408 23Q255 17 34 34L48 30 5 34Z"/><path d="M30 38Q168 23 395 26Q218 27 49 41Z"/></g></svg></em> </span><span class="line last">today, it'd be me</span></h1>
-<img src="golden.png" alt="" fetchpriority="high" draggable="false">
+<img src="mural.svg" alt="" draggable="false">
+<h1 aria-label="if not for the santa who would gift you the golden hour today, it'd be me">
+<svg viewBox="0 0 1000 620" aria-hidden="true">
+<defs>
+<path id="arch" d="M95 130Q478 -51 953 90"/>
+<path id="arc" d="M98 582Q435 626 849 480"/>
+<path id="after" d="M455 693Q722 647 959 547"/>
+<path id="top" d="M82 -58Q450 -190 901 -155"/>
+<path id="second" d="M198 51Q605 -101 994 -77"/>
+<path id="gold" d="M71 680Q488 706 962 550"/>
+<path id="last" d="M210 823Q688 787 963 639"/>
+</defs>
+<g class="landscape">
+<text><textPath href="#arch" startOffset="50%" text-anchor="middle">if not for the santa who would gift you</textPath></text>
+<text class="big"><textPath href="#arc" startOffset="50%" text-anchor="middle">the golden hour</textPath></text>
+<text class="end"><textPath href="#after" startOffset="50%" text-anchor="middle">today, it'd be me</textPath></text>
+</g>
+<g class="portrait">
+<text style="font-size:81px"><textPath href="#top" startOffset="50%" text-anchor="middle">if not for the santa</textPath></text>
+<text style="font-size:76px"><textPath href="#second" startOffset="50%" text-anchor="middle">who would gift you</textPath></text>
+<text class="big" style="font-size:117px"><textPath href="#gold" startOffset="50%" text-anchor="middle">the golden hour</textPath></text>
+<text style="font-size:75px"><textPath href="#last" startOffset="50%" text-anchor="middle">today, it'd be me</textPath></text>
+</g>
+<g fill="none" stroke="#924e30" stroke-width="6" stroke-linecap="round">
+<path d="M872 55l34 -30m-26 45 48 -3m-50 18 20 15M78 521l-28 19m39-4-10 27"/>
+<path d="M788 463q102-30 153-60m-95 52 81-36" stroke-width="4"/>
+</g>
+</svg>
+</h1>
 </main>
 <nav aria-label="Downloads">
-<a href="https://github.com/SurendharGN/golden-retriever/releases/latest/download/Golden-Retriever-Mac.zip">
-<svg class="swash" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><use href="#brush"/></svg>
-<svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 1c.1 2.4-1.8 5-4.6 5 .1-2.6 1.9-4.6 4.6-5ZM20.9 8a5 5 0 0 0-3 4.6c0 2.4 1.5 4 3.6 4.9-1.2 2.9-3 5.7-5.1 5.7-1.5 0-2.1-1-4.1-1-1.8 0-2.8 1-4.1 1C5.4 23.2 2 17.1 2 12.6 2 8.2 5 6 7.9 6c1.6 0 3.3 1.1 4.4 1.1 1.1 0 2.6-1.2 4.5-1.2 1.8 0 3.1.7 4.1 2.1Z"/></svg>
-mac download
-<svg class="arrow" viewBox="0 0 20 24" aria-hidden="true"><use href="#down"/></svg></a>
-<a href="https://surendhargn.github.io/golden-retriever/web/">
-<svg class="swash" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><use href="#brush"/></svg>
-<svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="1.7" width="15" height="20.6" rx="2.2" stroke="currentColor" stroke-width="2.2" fill="none"/><circle cx="12" cy="19.3" r="1.1"/></svg>
-tablet download
-<svg class="arrow" viewBox="0 0 20 24" aria-hidden="true"><use href="#down"/></svg></a>
+<a href="https://github.com/SurendharGN/golden-retriever/releases/latest/download/Golden-Retriever-Mac.zip">mac download<svg class="down" aria-hidden="true" viewBox="0 0 36 52"><path d="M10 4Q23 11 17 45M2 31 17 48 32 28"/></svg><svg class="mark" aria-hidden="true" viewBox="0 0 240 20" preserveAspectRatio="none"><path d="M0 15Q64 -2 230 5L45 13 180 11 29 19 46 13Z"/></svg></a>
+<a href="https://surendhargn.github.io/golden-retriever/web/">tablet download<svg class="down" aria-hidden="true" viewBox="0 0 36 52"><path d="M10 4Q23 11 17 45M2 31 17 48 32 28"/></svg><svg class="mark" aria-hidden="true" viewBox="0 0 240 20" preserveAspectRatio="none"><path d="M0 15Q64 -2 230 5L45 13 180 11 29 19 46 13Z"/></svg></a>
 </nav>
-</div>
 <script>
-const panel=document.querySelector('#specks')
-function spray(){
- const w=panel.width=innerWidth,h=panel.height=innerHeight,c=panel.getContext('2d')
- let seed=123
- const rand=()=>((seed=seed*16807%2147483647)/2147483647)
- for(const [x,y,r,color] of [[.01,.93,.2,'#3c2518'],[.96,.03,.17,'#0b1a35'],[.7,.94,.08,'#2d1d18']]){
-  for(let i=0;i<1150;i++){
-   const a=rand()*Math.PI*2,d=rand()**2*r*Math.min(w,h),s=rand()**8*3+.35
-   c.fillStyle=color;c.globalAlpha=rand()*.87
-   c.beginPath();c.arc(x*w+d*Math.sin(a),y*h+d*Math.cos(a)*.64,s,0,7);c.fill()
+const wall=document.querySelector('canvas')
+function paint(){
+ const w=wall.width=innerWidth,h=wall.height=innerHeight,c=wall.getContext('2d')
+ let seed=721
+ const random=()=>((seed=seed*16807%2147483647)/2147483647)
+ const unit=Math.min(w,h)/800
+ function splat(x,y,r,color,count){
+  c.fillStyle=color
+  for(let i=0;i<count;i++){
+   const a=random()*Math.PI*2,d=random()**1.65*r
+   c.globalAlpha=.2+random()*.74
+   c.beginPath();c.arc(x+d*Math.sin(a),y+d*Math.cos(a)*.68,(.7+random()**10*6)*unit,0,7);c.fill()
   }
  }
+ for(let i=0;i<16000;i++){
+  c.globalAlpha=random()*.14;c.fillStyle=random()>.4?'#63482f':'#fff'
+  c.fillRect(random()*w,random()*h,random()*3,random()*2)
+ }
+ // Broad dry marker strokes continuing off opposite edges of the wall.
+ function corner(x,y,angle,colour){
+  c.save()
+  c.translate(x,y);c.rotate(angle);c.scale(unit*.85,unit*.85)
+  c.strokeStyle=colour
+  const strokes=['M-80 284 Q30 126 184 -50 L-60 132 Q155 -18 50 181 Q0 272 -31 197 Q-75 136 280 -72','M-57 187 Q185 -43 56 195 Q-11 290 -24 195 Q-22 112 206 -17','M-36 250 L171 -54 M-50 176Q60 56 224 -59']
+  strokes.forEach((d,i)=>{
+   const p=new Path2D(d)
+   for(let k=0;k<22;k++){
+    c.save()
+    c.translate((random()-.5)*6,(random()-.5)*6)
+    c.globalAlpha=.09+random()*.15
+    c.lineWidth=(i===0?14:3)*random()
+    c.stroke(p)
+    c.restore()
+   }
+  })
+  c.restore()
+ }
+ corner(-25*unit,-17*unit,.09,'#11294b')
+ corner(w+(w/h<1.43?164:83)*unit,h*.685,Math.PI-.16,'#1c1714')
+ const size=document.querySelector('main').offsetWidth
+ splat(w*.5-size*.37,h*.48+size*.107,size*.12,'#15294b',360)
+ splat(w*.5+size*.36,h*.48-size*.122,size*.124,'#15294b',400)
+ splat(w*.5+size*.225,h*.48+size*.12,size*.09,'#231409',125)
+ splat(w*.005,h*.09,128*unit,'#302218',600)
+ splat(w*.998,h*.65,115*unit,'#122850',410)
 }
-spray();addEventListener('resize',spray)
+paint();addEventListener('resize',paint)
 </script></body></html>

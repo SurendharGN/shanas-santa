@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620">
+<defs>
+<filter id="tooth" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".23 .34" numOctaves="3" seed="88" result="grain"/>
+<feDisplacementMap in="SourceGraphic" in2="grain" scale="4.7" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<filter id="spray" x="-15%" y="-20%" width="130%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" seed="4" result="dust"/><feDisplacementMap in="SourceGraphic" in2="dust" scale="21" xChannelSelector="R" yChannelSelector="G"/></filter>
+<pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><circle r="2.1" cx="3" cy="3" fill="#492312"/></pattern>
+<g id="slash" fill="none" stroke="currentColor">
+<path stroke-width="32" d="M104 430Q169 533 588 377T898 176Q827 116 511 188T198 364Q220 428 555 347L844 269"/>
+<path stroke-width="6" d="M75 425Q212 570 717 339T756 147Q328 205 173 343T940 240"/>
+</g>
+</defs>
+<g color="#10274e">
+<use href="#slash" opacity=".67" filter="url(#spray)"/>
+<use href="#slash" filter="url(#tooth)"/>
+</g>
+<g filter="url(#tooth)" fill="#11274b">
+<path d="M121 448L76 411 39 426 85 401 119 403 88 408ZM159 467q6 86 1 90-7 2-1-90M837 277l-6 87q8 10 7-4ZM871 287l-3 44q4 7 5-3ZM205 464l1 31q5 11 4-3Z"/>
+<path d="M149 456Q318 463 508 354T896 238L792 311Q356 528 149 456Z"/>
+</g>
+<!-- The silhouette is inked as one bounding gesture, with the far legs behind. -->
+<g transform="rotate(-9 492 310)" filter="url(#tooth)" stroke="#171411" stroke-linejoin="round" stroke-linecap="round" stroke-width="11">
+<path fill="#aa6032" d="M502 354Q439 397 390 389Q352 412 285 406Q247 420 237 393Q235 369 274 367L374 333L446 300ZM634 304Q700 346 692 386L741 425Q773 449 747 465Q731 477 708 457L633 415Q620 405 613 380L566 345Z"/>
+<path fill="url(#dots)" stroke="none" d="M437 349L383 384 313 403 300 365ZM602 353L684 350 672 389 720 441 641 405Z"/>
+<!-- tail -->
+<path fill="#d88c49" d="M671 285C817 282 823 140 953 187Q917 191 902 218L930 208Q897 247 866 257L888 259Q830 311 762 309L782 320Q739 335 683 324"/>
+<path fill="#ffe0a7" stroke="none" d="M732 302Q832 275 856 220L843 255Q884 211 924 193Q893 177 821 237L786 266Z"/>
+<path fill="none" stroke-width="6" d="M754 300Q820 284 857 242M799 226Q867 142 941 166M846 206l32-20"/>
+<!-- body, near legs and ruff -->
+<path fill="#df9854" d="M344 265Q386 229 477 265Q555 295 619 270Q696 241 743 294Q767 329 816 360L848 384Q875 415 839 429Q822 435 791 409L713 372L724 388Q694 380 656 354Q611 347 578 365Q495 408 440 392L447 404Q413 410 386 393L325 377Q245 370 202 387Q148 403 144 371Q143 343 189 340L286 315L340 306Z"/>
+<path stroke="none" fill="#f7c57d" d="M363 270Q394 253 474 273T619 281Q715 249 728 313Q695 282 643 311L664 294Q591 339 524 336L550 345Q506 372 444 360Q428 310 363 270"/>
+<path stroke="none" fill="#ffdfa6" d="M359 310Q325 334 280 346L305 330 194 357Q150 348 152 374L191 373Q283 349 372 358L389 353ZM786 371Q810 405 842 420Q871 408 847 392L822 381 839 400Z"/>
+<path stroke="none" fill="url(#dots)" d="M525 378Q622 319 679 348Q657 308 707 299Q661 299 635 315Q596 348 525 378M712 342L800 407 777 380"/>
+<path stroke-width="6" fill="none" d="M728 467l-12-17M746 459l-9-14M710 370Q645 333 683 300M437 391L399 368 410 384M330 370Q282 350 206 370M160 386q-2-15 10-21M178 387q-2-11 10-15M844 425l-11-11M857 417l-8-9"/>
+<path fill="#ffe0a5" stroke-width="8" d="M300 246Q281 285 317 317L310 337 333 330Q341 360 387 368L378 345Q399 361 427 345Q390 330 404 300L425 310Q401 276 418 254"/>
+<path fill="#bd6d39" stroke="none" d="M315 265Q297 311 352 319L350 333 382 322 369 307 405 303 389 267Z"/>
+<!-- far ear and head -->
+<path fill="#b46130" d="M286 176Q268 124 326 115L313 129Q354 125 367 164L333 193Z"/>
+<path fill="#ecab5f" d="M214 202L264 192Q295 141 355 154Q377 140 410 158L393 160Q453 184 414 252L428 260 398 267Q377 303 320 291Q282 303 255 270Q207 257 202 220Z"/>
+<path fill="#ffe2ad" stroke="none" d="M209 209Q260 210 280 195Q297 177 309 173L298 201Q311 221 335 216Q317 230 300 226Q287 252 263 252Q221 254 209 209M283 274Q327 294 369 250Q363 287 327 284Z"/>
+<path stroke-width="7" fill="#171411" d="M200 212Q184 182 220 188Q251 190 229 215L210 226Z"/>
+<path stroke-width="4" stroke="#ffe9c3" d="M202 199l12-3"/>
+<path fill="#171411" stroke-width="5" d="M221 232Q252 260 314 226Q297 285 264 275Q244 265 221 232"/>
+<path fill="#c58167" stroke-width="6" d="M299 251Q299 269 281 301Q270 314 255 304Q236 294 261 266Q271 250 299 251Z"/>
+<path stroke-width="4" fill="none" d="M285 261l-14 19"/>
+<path fill="#171411" stroke-width="4" d="M297 206Q304 174 332 192L316 191Q303 193 297 206"/>
+<path stroke-width="5" fill="none" d="M300 170l13-3M280 185l6-6M257 215l1 1M264 220l1 1M272 212l1 1"/>
+<!-- streaming near ear -->
+<path fill="#bf713e" d="M359 194Q380 165 423 186Q489 224 534 196Q504 246 451 259Q402 280 379 252Q356 232 370 208"/>
+<path fill="#ebaa60" stroke="none" d="M371 196Q399 177 434 205Q474 227 510 214Q469 252 419 239L447 236Q414 211 371 196"/>
+<path stroke-width="5" fill="none" d="M393 243Q432 269 484 239M433 181Q459 197 489 193M475 181l36 1M361 251l10 15"/>
+</g>
+<!-- A loose heart just out of reach. -->
+<g fill="none" stroke-linecap="round" filter="url(#tooth)">
+<path stroke="#191510" stroke-width="9" d="M141 238Q62 213 78 179Q92 153 124 196Q121 138 155 148Q182 156 143 236ZM99 144L88 119M60 166L32 158M178 145L199 122"/>
+<path stroke="#8c4a2e" stroke-width="5" d="M141 243Q163 183 155 170M127 240Q79 227 72 202"/>
+<path stroke="#171411" stroke-width="5" d="M727 200l69-27M795 362l91 24M828 398l51 14M238 464l-99 44M267 474l-35 20M730 421l45 33"/>
+</g>
+</svg>
+
